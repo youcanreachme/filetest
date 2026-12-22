@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security File Testing Portal</title>
+  <link href="../static/css/download.css" rel="stylesheet" type="text/css">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --surface: #ffffff;
+      --canvas: #f5f7fb;
+      --brand: #3156d3;
+      --brand-soft: #eef2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 64px; }
+    .hero {
+      padding: 32px;
+      border: 1px solid #dfe6f5;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #fff 0%, #f1f5ff 100%);
+      box-shadow: 0 8px 30px rgba(30, 50, 90, .05);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--brand); font-size: 12px; font-weight: 750;
+      letter-spacing: .09em; text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #27ae83; }
+    h1 { margin: 12px 0 8px; font-size: clamp(28px, 4vw, 40px); line-height: 1.12; letter-spacing: -.035em; }
+    .intro { max-width: 720px; margin: 0; color: var(--muted); font-size: 16px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 28px 0 18px; }
+    .toolbar h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .search {
+      width: min(330px, 100%); padding: 11px 14px; border: 1px solid var(--line);
+      border-radius: 10px; background: #fff; color: var(--ink); font: inherit; outline: none;
+    }
+    .search:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(49,86,211,.12); }
+    .section { margin-top: 26px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .section h3 { margin: 0; font-size: 15px; font-weight: 750; }
+    .count { color: var(--muted); font-size: 12px; }
+    .file-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .file {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      min-width: 0; padding: 14px 16px; border: 1px solid var(--line);
+      border-radius: 12px; background: var(--surface); color: var(--ink);
+      text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s;
+    }
+    .file:hover { border-color: #b8c6f5; transform: translateY(-1px); box-shadow: 0 5px 16px rgba(31,50,90,.06); }
+    .file-name { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+    .file-meta { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 400; }
+    .file-arrow { flex: 0 0 auto; color: var(--brand); font-size: 18px; }
+    .test-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      margin-top: 30px; padding: 24px 26px; border: 1px solid #d9e2fb;
+      border-radius: 16px; background: var(--brand-soft);
+    }
+    .test-card h2 { margin: 0 0 5px; font-size: 19px; }
+    .test-card p { margin: 0; color: #53617b; }
+    .button {
+      display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center;
+      padding: 11px 17px; border-radius: 9px; background: var(--brand);
+      color: #fff; font-weight: 700; text-decoration: none;
+    }
+    .button:hover { background: #2545b7; }
+    .empty { display: none; padding: 24px; color: var(--muted); text-align: center; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 680px) {
+      .page { width: min(100% - 28px, 1120px); padding-top: 22px; }
+      .hero { padding: 24px 20px; }
+      .toolbar, .test-card { align-items: stretch; flex-direction: column; }
+      .search { width: 100%; }
+      .file-grid { grid-template-columns: 1fr; }
+      .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <span class="eyebrow">Security validation workspace</span>
+      <h1>Sample Files &amp; Test Resources</h1>
+      <p class="intro">A central page for accessing sample documents and test resources. Select an item to open or download the corresponding file.</p>
+    </header>
+
+    <div class="toolbar">
+      <h2>File library</h2>
+      <input class="search" id="fileSearch" type="search" placeholder="Search sample files…" aria-label="Search sample files">
+    </div>
+
+    <section class="section" aria-labelledby="security-heading">
+      <div class="section-head"><h3 id="security-heading">Security &amp; content inspection samples</h3><span class="count">9 resources</span></div>
+      <div class="file-grid">
+        <a class="file" href="https://raw.githubusercontent.com/youcanreachme/filetest/main/assets/PDF-Sample-With-Script-before.pdf" download><span class="file-name">PDF With Script<span class="file-meta">PDF document</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="https://raw.githubusercontent.com/youcanreachme/filetest/main/assets/Stego-Before.png" download><span class="file-name">Hidden Text over PNG<span class="file-meta">PNG image</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="https://raw.githubusercontent.com/youcanreachme/filetest/main/assets/eicar-word-macro-cmd-echo.doc" download><span class="file-name">Word Doc with Macro<span class="file-meta">Word document</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/QR code Test File .pdf"><span class="file-name">QR Code Test File<span class="file-meta">PDF document</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/External Links Sample Test File .docx"><span class="file-name">Doc With External Hyper Links<span class="file-meta">Word document</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/QR code Test File .pdf"><span class="file-name">QR Code Test File<span class="file-meta">PDF document · duplicate entry retained</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/eicar-word-macro-msgbox.doc"><span class="file-name">Macro Word Doc from Eicar<span class="file-meta">Macro-enabled Word sample</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/eicar-word-macro-cmd-echo.doc"><span class="file-name">Macro Word Doc cmd from Eicar<span class="file-meta">Macro-enabled Word sample</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/eicar-powerpoint-action-macro-msgbox.ppt"><span class="file-name">Macro Word PPT cmd from Eicar<span class="file-meta">PowerPoint sample</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/eicar-excel-macro-cmd-echo.xls"><span class="file-name">Macro Word XLS cmd from Eicar<span class="file-meta">Excel sample</span></span><span class="file-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="office-heading">
+      <div class="section-head"><h3 id="office-heading">Office &amp; document format samples</h3><span class="count">14 resources</span></div>
+      <div class="file-grid">
+        <a class="file" href="/assets/DOCX-5mB_File.docx"><span class="file-name">DOCX-5mB_File.docx<span class="file-meta">DOCX · 5 MB sample</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/This doc is protected with password.docx"><span class="file-name">Password-protected DOCX<span class="file-meta">Password: 123</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/This doc is protected with password.zip"><span class="file-name">Password-protected DOCX in ZIP<span class="file-meta">ZIP archive · Password: 123</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/Nested_compressed_file.zip"><span class="file-name">Nested ZIP file<span class="file-meta">Nested archive limitation test</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/Sample_CSV_File.csv"><span class="file-name">Sample CSV File<span class="file-meta">CSV spreadsheet</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/Sample_DOC_File.doc"><span class="file-name">Sample DOC File<span class="file-meta">Word document</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/Sample_ODS_File.ods"><span class="file-name">Sample ODS File<span class="file-meta">OpenDocument spreadsheet</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/Sample_ODT_File.odt"><span class="file-name">Sample ODT File<span class="file-meta">OpenDocument text</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/Sample_PPT_File.ppt"><span class="file-name">Sample PPT File<span class="file-meta">PowerPoint presentation</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/Sample_PUB_File.pub"><span class="file-name">Sample PUB File<span class="file-meta">Publisher document</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/Sample_RTF_File.rtf"><span class="file-name">Sample RTF File<span class="file-meta">Rich Text Format</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/Sample_VSD_File.vsd"><span class="file-name">Sample VSD File<span class="file-meta">Visio drawing</span></span><span class="file-arrow">↗</span></a>
+        <a class="file" href="/assets/Sample_XLS_File.xls"><span class="file-name">Sample XLS File<span class="file-meta">Excel spreadsheet</span></span><span class="file-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="other-heading">
+      <div class="section-head"><h3 id="other-heading">Text, configuration &amp; business samples</h3><span class="count">6 resources</span></div>
+      <div class="file-grid">
+        <a class="file" download href="/assets/Text under 4 kb.txt"><span class="file-name">Sample text file<span class="file-meta">Under 4 KB · TXT</span></span><span class="file-arrow">↓</span></a>
+        <a class="file" download href="/assets/Text large.txt"><span class="file-name">Large text file<span class="file-meta">2.59 MB · TXT</span></span><span class="file-arrow">↓</span></a>
+        <a class="file" download href="/assets/recommended.pac"><span class="file-name">Sample PAC file<span class="file-meta">Proxy auto-configuration</span></span><span class="file-arrow">↓</span></a>
+        <a class="file" download href="/assets/Bank Statement - Sample .pdf"><span class="file-name">Sample bank statement<span class="file-meta">PDF document</span></span><span class="file-arrow">↓</span></a>
+        <a class="file" download href="/assets/Quarterly Revenue Information.csv"><span class="file-name">Quarterly Revenue Information<span class="file-meta">CSV spreadsheet</span></span><span class="file-arrow">↓</span></a>
+        <a class="file" download href="/assets/new v39.pdf"><span class="file-name">PDF Form<span class="file-meta">PDF document</span></span><span class="file-arrow">↓</span></a>
+      </div>
+    </section>
+
+    <div class="empty" id="emptyState">No files match your search.</div>
+
+    <section class="test-card" aria-labelledby="url-test-heading">
+      <div>
+        <h2 id="url-test-heading">Test URL</h2>
+        <p>Open the external test page with its URL hash fragment.</p>
+      </div>
+      <a class="button" href="https://example.com/page#section" target="_blank" rel="noopener noreferrer">Go to Test URL <span aria-hidden="true">&nbsp;↗</span></a>
+    </section>
+
+    <footer>Sample resource directory · Use these files only in an authorized test environment.</footer>
+  </main>
+  <script>
+    const search = document.getElementById('fileSearch');
+    const files = Array.from(document.querySelectorAll('.file'));
+    const sections = Array.from(document.querySelectorAll('.section'));
+    const emptyState = document.getElementById('emptyState');
+
+    search.addEventListener('input', () => {
+      const term = search.value.trim().toLowerCase();
+      let visibleTotal = 0;
+      sections.forEach(section => {
+        let visibleInSection = 0;
+        section.querySelectorAll('.file').forEach(file => {
+          const visible = file.textContent.toLowerCase().includes(term);
+          file.hidden = !visible;
+          if (visible) visibleInSection++;
+        });
+        section.hidden = visibleInSection === 0;
+        visibleTotal += visibleInSection;
+      });
+      emptyState.style.display = visibleTotal === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>
